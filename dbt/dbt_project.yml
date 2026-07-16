@@ -1,0 +1,14 @@
+name: htb_modernization
+version: 1.0.0
+config-version: 2
+profile: htb_modernization
+
+model-paths: ["models"]
+
+models:
+  htb_modernization:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: incremental
+      +incremental_strategy: merge

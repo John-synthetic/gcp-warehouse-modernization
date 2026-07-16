@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: raw
+    database: my-project
+    schema: raw
+    tables:
+      - name: activity_landing
+
+models:
+  - name: stg_activity
+    description: Cleaned activity records with normalized types.
+    columns:
+      - name: activity_id
+        tests: [not_null, unique]
+      - name: user_id
+        tests: [not_null]
+
+  - name: fct_activity
+    description: One current record per product or lab activity.
+    columns:
+      - name: activity_id
+        tests: [not_null, unique]
+      - name: event_type
+        tests:
+          - accepted_values:
+              values:
+                - lab_started
+                - lab_completed
+                - module_completed
+                - subscription_renewed
